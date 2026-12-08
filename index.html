@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="צרפת 2026" />
+  <title>צרפת 2026 | אלזס ופריז</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --gold: #C89B3C;
+      --gold-bg: #FEF9EC;
+      --burgundy: #9F1239;
+      --burgundy-bg: #FFF1F2;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #CBD5E1;
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: calc(136px + var(--safe-bottom));
+      box-shadow: 0 0 30px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #FFFFFF;
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-title h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-title p {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    .sync-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .day-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 11px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.2);
+    }
+
+    .day-pill .d-date {
+      font-size: 13px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .day-pill .d-city {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .day-pill.active .d-city {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .main-view {
+      padding: 12px;
+    }
+
+    .daily-brief {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .brief-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 0;
+      gap: 8px;
+    }
+
+    .brief-line + .brief-line {
+      border-top: 1px dashed var(--border);
+      margin-top: 3px;
+      padding-top: 5px;
+    }
+
+    .brief-label {
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brief-val {
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .brief-val.urgent {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .mini-taxi-btn {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold);
+      color: #92400E;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .up-next-card {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    .up-next-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .up-next-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .up-next-time {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+    }
+
+    .up-next-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .un-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .un-btn.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .timeline-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .timeline-controls h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .toggle-all-btn {
+      background: transparent;
+      border: none;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .stop-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: opacity 0.2s ease;
+    }
+
+    .stop-card.done {
+      opacity: 0.58;
+      background: #F8FAFC;
+    }
+
+    .stop-row {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .done-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .stop-card.done .done-check {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .stop-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stop-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 2px;
+    }
+
+    .stop-time {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .badge-iron {
+      background: var(--burgundy-bg);
+      color: var(--burgundy);
+      border: 1px solid #FECDD3;
+    }
+
+    .badge-ticket {
+      background: var(--gold-bg);
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .badge-food {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid #A7F3D0;
+    }
+
+    .stop-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stop-card.done .stop-title {
+      text-decoration: line-through;
+    }
+
+    .row-quick-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .chevron {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 0 2px;
+      transition: transform 0.2s ease;
+    }
+
+    .stop-card.expanded .chevron {
+      transform: rotate(180deg);
+    }
+
+    .stop-details {
+      display: none;
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+      background: #FAFAFA;
+      font-size: 13px;
+    }
+
+    .stop-card.expanded .stop-details {
+      display: block;
+    }
+
+    .stop-tip {
+      color: #334155;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .act-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .act-btn.ticket-trigger {
+      grid-column: span 2;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .act-btn.waiter-trigger {
+      grid-column: span 2;
+      background: var(--burgundy);
+      color: #FFFFFF;
+      border-color: var(--burgundy);
+    }
+
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      background: #FFFFFF;
+    }
+
+    .ticket-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ticket-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .ticket-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .ticket-count.ready {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .ticket-info {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .ref-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ref-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      background: #F8FAFC;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .slot-box {
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      background: #F8FAFC;
+    }
+
+    .slot-box.has-img {
+      border-style: solid;
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .slot-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .slot-thumb {
+      width: 100%;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .small-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .scan-pair-btn {
+      width: 100%;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .info-card p, .info-card li {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .info-card ul {
+      padding-right: 18px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .task-item.checked {
+      opacity: 0.6;
+    }
+
+    .task-item.checked .task-text {
+      text-decoration: line-through;
+    }
+
+    .thumb-bar {
+      position: fixed;
+      bottom: calc(58px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 7px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      z-index: 45;
+    }
+
+    .thumb-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .thumb-waiter {
+      background: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .thumb-hotel {
+      background: var(--gold-bg);
+      color: #92400E;
+      border: 1px solid var(--gold);
+    }
+
+    .thumb-ticket {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 18px;
+    }
+
+    .nav-btn.active {
+      color: var(--navy);
+    }
+
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 22px 22px 0 0;
+      padding: 16px 16px calc(18px + var(--safe-bottom));
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: #CBD5E1;
+      border-radius: 4px;
+      margin: 0 auto 12px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+
+    .french-box {
+      direction: ltr;
+      text-align: left;
+      background: #F8FAFC;
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .french-box .fr-lead {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .french-box .fr-main {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .close-sheet-btn {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .scanner-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 150;
+      flex-direction: column;
+      padding: calc(14px + var(--safe-top)) 14px calc(16px + var(--safe-bottom));
+    }
+
+    .scanner-overlay.open {
+      display: flex;
+    }
+
+    .scanner-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .sc-tab {
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sc-tab.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .scanner-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .scanner-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell" id="appShell">
+    <header class="top-header">
+      <div class="header-row">
+        <div class="app-title">
+          <h1>🇫🇷 אלזס ופריז 2026</h1>
+          <p>9–15 בדצמבר • טיול זוגי</p>
+        </div>
+        <button class="sync-btn" onclick="openSyncSheet()">📲 גיבוי / שיתוף</button>
+      </div>
+    </header>
+
+    <div class="day-strip" id="dayStrip"></div>
+
+    <main class="main-view" id="mainView"></main>
+
+    <div class="thumb-bar">
+      <button class="thumb-btn thumb-waiter" onclick="openWaiterSheet()">🍽️ למלצר</button>
+      <button class="thumb-btn thumb-hotel" onclick="openHotelTaxi()">🚕 למלון</button>
+      <button class="thumb-btn thumb-ticket" onclick="openNearestTicket()">🎫 כרטיס קרוב</button>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="schedule" onclick="switchTab('schedule')">
+        <span class="nav-ico">🗓️</span>
+        <span>לו״ז</span>
+      </button>
+      <button class="nav-btn" data-tab="tickets" onclick="switchTab('tickets')">
+        <span class="nav-ico">🎫</span>
+        <span>כרטיסים</span>
+      </button>
+      <button class="nav-btn" data-tab="areas" onclick="switchTab('areas')">
+        <span class="nav-ico">🗺️</span>
+        <span>אזורים</span>
+      </button>
+      <button class="nav-btn" data-tab="food" onclick="switchTab('food')">
+        <span class="nav-ico">🍽️</span>
+        <span>אוכל וקניות</span>
+      </button>
+      <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">
+        <span class="nav-ico">✅</span>
+        <span>משימות</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeSheetOnBackdrop(event)">
+    <div class="bottom-sheet" id="sheetBody"></div>
+  </div>
+
+  <div class="scanner-overlay" id="scannerOverlay">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="scannerTitle" style="font-size:16px;">כרטיסים לסריקה</strong>
+      <span id="scannerSub" style="font-size:12px;color:var(--muted);"></span>
+    </div>
+    <div class="scanner-tabs">
+      <button class="sc-tab active" id="scTab0" onclick="selectScannerSlot(0)">👨 כרטיס 1 (בעל)</button>
+      <button class="sc-tab" id="scTab1" onclick="selectScannerSlot(1)">👩 כרטיס 2 (אישה)</button>
+    </div>
+    <div class="scanner-stage" id="scannerStage"></div>
+    <button class="close-sheet-btn" onclick="closeScanner()">סגור מסך סריקה ✕</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'france_trip_clean_v6';
+    const DEFAULT_DATA = {
+  "activeDay": 0,
+  "activeTab": "schedule",
+  "doneStops": {},
+  "stopNotes": {},
+  "ticketRefs": {},
+  "checkedTasks": {},
+  "days": [
+    {
+      "id": "d1",
+      "shortDate": "ד׳ 9.12",
+      "city": "שטרסבורג",
+      "hotelId": "htl_stras",
+      "hotelName": "Le Bouclier D'or (שטרסבורג)",
+      "ironHours": "14:58 רכבת TGV לשטרסבורג",
+      "logistics": "הליכה פנימית מטרמינל 2B לתחנת CDG 2 TGV.",
+      "stops": [
+        {
+          "id": "s1_1",
+          "time": "09:00–13:00",
+          "title": "טיסת אל על LY323 מת״א לפריז CDG",
+          "ticketId": "flt_out",
+          "iron": true,
+          "tip": "נחיתה מתוכננת ב-13:00 (לרוב טרמינל 2B). מומלץ לרדת זריז לביקורת דרכונים כדי לשמור מרווח לרכבת.",
+          "venueFr": "Aéroport Paris-Charles de Gaulle (Terminal 2B)",
+          "addrFr": "95700 Roissy-en-France"
+        },
+        {
+          "id": "s1_2",
+          "time": "13:00–14:35",
+          "title": "איסוף מזוודות ומעבר לתחנת CDG 2 TGV",
+          "tip": "עקבו אחרי השילוט הפנימי Gare TGV / SNCF למרכז טרמינל 2 (בין 2C/2E ל-2D/2F).",
+          "venueFr": "Gare Aéroport Charles de Gaulle 2 TGV",
+          "addrFr": "Terminal 2, 95700 Roissy-en-France"
+        },
+        {
+          "id": "s1_3",
+          "time": "14:58–17:37",
+          "title": "רכבת TGV INOUI 9874 לשטרסבורג",
+          "ticketId": "tgv_out",
+          "iron": true,
+          "tip": "קרון 16, מושבים 600 ו-601. הניחו מזוודות במתקן בכניסה לקרון.",
+          "venueFr": "Gare de Strasbourg-Ville",
+          "addrFr": "20 Place de la Gare, 67000 Strasbourg"
+        },
+        {
+          "id": "s1_4",
+          "time": "17:40–18:30",
+          "title": "מונית למלון Le Bouclier D'or וצ׳ק-אין",
+          "ticketId": "htl_stras",
+          "tip": "בשעות שוק הכריסמס האי סגור לעיתים לרכבים – החזיקו את אישור המלון זמין לנהג במחסום.",
+          "venueFr": "Hôtel & Spa Le Bouclier D'or",
+          "addrFr": "1 Rue du Bouclier, 67000 Strasbourg"
+        },
+        {
+          "id": "s1_5",
+          "time": "18:30–19:45",
+          "title": "סיור ערב ב-La Petite France ושוק Place Broglie",
+          "tip": "טיול רומנטי ליד תעלות המים, גשרי Ponts Couverts ודוכני השוק המוארים.",
+          "venueFr": "Place Broglie & La Petite France",
+          "addrFr": "Place Broglie, 67000 Strasbourg"
+        },
+        {
+          "id": "s1_6",
+          "time": "19:45–21:30",
+          "title": "ארוחת ערב בשטרסבורג",
+          "food": true,
+          "tip": "מומלץ: La Corde à Linge או Le Tire-Bouchon. הזמינו מנות בקר, ברווז או עוף וודאו ללא בייקון/לרדון.",
+          "venueFr": "La Corde à Linge (La Petite France)",
+          "addrFr": "2 Place Benjamin Zix, 67000 Strasbourg"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "shortDate": "ה׳ 10.12",
+      "city": "קולמר",
+      "hotelId": "htl_stras",
+      "hotelName": "Le Bouclier D'or (שטרסבורג)",
+      "ironHours": "יום חופשי ברכבת TER (כל חצי שעה)",
+      "logistics": "קונים כרטיס TER הלוך-חזור בתחנה באותו בוקר.",
+      "stops": [
+        {
+          "id": "s2_1",
+          "time": "08:30–09:45",
+          "title": "ארוחת בוקר ורכבת TER משטרסבורג לקולמר",
+          "tip": "נסיעה של כ-30 דקות. קונים כרטיסים במכונות הכחולות בתחנת שטרסבורג.",
+          "venueFr": "Gare de Colmar",
+          "addrFr": "9 Place de la Gare, 68000 Colmar"
+        },
+        {
+          "id": "s2_2",
+          "time": "09:45–12:30",
+          "title": "Petite Venise, השוק המקורה ושווקי הכריסמס",
+          "tip": "מסלול רגלי קסום: ונציה הקטנה, Marché Couvert, כיכר הדומיניקנים ו-Koïfhus.",
+          "venueFr": "Petite Venise Colmar",
+          "addrFr": "Quai de la Poissonnerie, 68000 Colmar"
+        },
+        {
+          "id": "s2_3",
+          "time": "12:30–14:00",
+          "title": "ארוחת צהריים בקולמר",
+          "food": true,
+          "tip": "מומלץ: La Soï (פלאמקוכן גבינת עיזים ודבש או פטריות ללא בייקון) או Le Fer Rouge.",
+          "venueFr": "La Soï Colmar",
+          "addrFr": "17 Rue des Marchands, 68000 Colmar"
+        },
+        {
+          "id": "s2_4",
+          "time": "14:00–16:00",
+          "title": "מוזיאון אונטרלינדן ובית פפיסטר (Maison Pfister)",
+          "tip": "ביקור במוזיאון האמנות המרכזי ובבתי העץ המצוירים של העיר העתיקה.",
+          "venueFr": "Musée Unterlinden",
+          "addrFr": "Place Unterlinden, 68000 Colmar"
+        },
+        {
+          "id": "s2_5",
+          "time": "16:00–18:30",
+          "title": "שעת האורות בקולמר וכיכר Ancienne Douane",
+          "tip": "החשכה יורדת סביב 16:30 – השעה היפה ביותר לצילומים ברחובות המוארים.",
+          "venueFr": "Place de l'Ancienne Douane",
+          "addrFr": "Place de l'Ancienne Douane, 68000 Colmar"
+        },
+        {
+          "id": "s2_6",
+          "time": "18:30–19:30",
+          "title": "חזרה ברכבת TER מקולמר לשטרסבורג",
+          "tip": "ממרכז קולמר לתחנת הרכבת יש כ-12–15 דקות הליכה רגלית.",
+          "venueFr": "Gare de Strasbourg-Ville",
+          "addrFr": "20 Place de la Gare, 67000 Strasbourg"
+        },
+        {
+          "id": "s2_7",
+          "time": "20:15–22:00",
+          "title": "ארוחת ערב בשטרסבורג: Brasserie Les Haras",
+          "food": true,
+          "tip": "מבנה אורוות היסטורי מרשים עם מנות דגים, בקר ועוף מעולות.",
+          "venueFr": "Brasserie Les Haras",
+          "addrFr": "23 Rue des Glacières, 67000 Strasbourg"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "shortDate": "ו׳ 11.12",
+      "city": "שטרסבורג",
+      "hotelId": "htl_stras",
+      "hotelName": "Le Bouclier D'or (שטרסבורג)",
+      "ironHours": "16:00 ספא במלון | ארוחת ערב חגיגית",
+      "logistics": "הליכה קלה במרכז + מנוחה וספא במלון אחה״צ.",
+      "stops": [
+        {
+          "id": "s3_1",
+          "time": "09:30–12:00",
+          "title": "קתדרלת שטרסבורג, כיכר הקתדרלה וארמון רואן",
+          "tip": "התרשמו מחזית הקתדרלה, השעון האסטרונומי שבפנים והשוק המסורתי שלמרגלותיה.",
+          "venueFr": "Cathédrale Notre-Dame de Strasbourg",
+          "addrFr": "Place de la Cathédrale, 67000 Strasbourg"
+        },
+        {
+          "id": "s3_2",
+          "time": "12:00–13:30",
+          "title": "ארוחת צהריים במרכז שטרסבורג",
+          "food": true,
+          "tip": "מומלץ: Bistrot & Chocolat (אופציות צמחוניות/דגים נהדרות) או L'Ancienne Douane.",
+          "venueFr": "Bistrot & Chocolat",
+          "addrFr": "8 Rue de la Râpe, 67000 Strasbourg"
+        },
+        {
+          "id": "s3_3",
+          "time": "13:30–16:00",
+          "title": "עץ הכריסמס ב-Place Kléber ושופינג ברשתות",
+          "tip": "עץ האשוח הענק + שופינג נגיש ב-Rue des Grandes Arcades וקניון Place des Halles (Zara, Uniqlo, H&M, Bershka, Pull&Bear, Sephora).",
+          "venueFr": "Place Kléber & Place des Halles",
+          "addrFr": "Place Kléber, 67000 Strasbourg"
+        },
+        {
+          "id": "s3_4",
+          "time": "16:00–18:30",
+          "title": "ספא זוגי במלון Le Bouclier D'or",
+          "ticketId": "htl_stras",
+          "tip": "זמן רגוע בספא של המלון לפני ארוחת הסיום של אלזס.",
+          "venueFr": "Hôtel & Spa Le Bouclier D'or",
+          "addrFr": "1 Rue du Bouclier, 67000 Strasbourg"
+        },
+        {
+          "id": "s3_5",
+          "time": "19:30–22:00",
+          "title": "ארוחת ערב חגיגית לסיום אלזס (1741 או Au Crocodile)",
+          "food": true,
+          "tip": "הציגו למלצר את הכרטיס בצרפתית לוודא התאמה מלאה ללא חזיר ופירות ים.",
+          "venueFr": "Restaurant 1741 / Au Crocodile",
+          "addrFr": "22 Quai des Bateliers, 67000 Strasbourg"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "shortDate": "שבת 12.12",
+      "city": "פריז",
+      "hotelId": "htl_paris",
+      "hotelName": "Hôtel Le Senat (סן ז׳רמן, פריז)",
+      "ironHours": "12:20 חובה ברציף OUIGO! (יציאה 12:50)",
+      "logistics": "הימנעות מכיכרות מזרח פריז בשבת אחה״צ.",
+      "stops": [
+        {
+          "id": "s4_1",
+          "time": "09:00–11:00",
+          "title": "ארוחת בוקר וצ׳ק-אאוט מהמלון בשטרסבורג",
+          "tip": "צ׳ק-אאוט עד 11:00. הכינו את אישור הרכבת בשלוף וצאו לתחנה עד 11:30.",
+          "venueFr": "Hôtel & Spa Le Bouclier D'or",
+          "addrFr": "1 Rue du Bouclier, 67000 Strasbourg"
+        },
+        {
+          "id": "s4_2",
+          "time": "11:20–12:20",
+          "title": "מונית לתחנת שטרסבורג והתייצבות ברציף OUIGO",
+          "iron": true,
+          "tip": "שעת ברזל: שערי OUIGO נסגרים 30 דקות לפני היציאה (חובה להגיע עד 12:20).",
+          "venueFr": "Gare de Strasbourg-Ville",
+          "addrFr": "20 Place de la Gare, 67000 Strasbourg"
+        },
+        {
+          "id": "s4_3",
+          "time": "12:50–15:17",
+          "title": "רכבת OUIGO 7692 לפריז (Gare de l'Est)",
+          "ticketId": "ouigo_paris",
+          "iron": true,
+          "tip": "קרון 11, מושבים 193 ו-194. תעריף OUIGO PLUS כולל מזוודה גדולה לכל נוסע.",
+          "venueFr": "Paris Gare de l'Est",
+          "addrFr": "Place du 11 Novembre 1918, 75010 Paris"
+        },
+        {
+          "id": "s4_4",
+          "time": "15:20–16:30",
+          "title": "מונית למלון Le Senat בסן ז׳רמן וצ׳ק-אין",
+          "ticketId": "htl_paris",
+          "tip": "ברוכים הבאים לפריז! מלון בוטיק ברובע ה-6 השקט והמרכזי.",
+          "venueFr": "Hôtel Le Senat",
+          "addrFr": "10 Rue de Vaugirard, 75006 Paris"
+        },
+        {
+          "id": "s4_5",
+          "time": "16:45–18:30",
+          "title": "שוק הכריסמס בגני טווילרי (La Magie de Noël)",
+          "tip": "אווירת חג מוארת בלב פריז. שימו לב לשמור על תיקים סגורים בצפיפות.",
+          "venueFr": "Jardin des Tuileries (Marché de Noël)",
+          "addrFr": "Place de la Concorde / Rue de Rivoli, 75001 Paris"
+        },
+        {
+          "id": "s4_6",
+          "time": "18:30–19:20",
+          "title": "אורות חג המולד ב-Place Vendôme ורחוב Saint-Honoré",
+          "tip": "5 דקות הליכה רגלית ורגועה מטווילרי לכיכר היוקרתית והמוארת.",
+          "venueFr": "Place Vendôme",
+          "addrFr": "Place Vendôme, 75001 Paris"
+        },
+        {
+          "id": "s4_7",
+          "time": "19:45–21:45",
+          "title": "ארוחת ערב בסן ז׳רמן (Allard)",
+          "food": true,
+          "tip": "מומלץ שולחן מוזמן מראש (למשל Allard) כדי לא לעמוד בקור של מוצ״ש בתור.",
+          "venueFr": "Restaurant Allard",
+          "addrFr": "41 Rue Saint-André des Arts, 75006 Paris"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "shortDate": "א׳ 13.12",
+      "city": "פריז",
+      "hotelId": "htl_paris",
+      "hotelName": "Hôtel Le Senat (סן ז׳רמן, פריז)",
+      "ironHours": "09:10 כניסת קרוסל לובר | 20:00 עלובי החיים",
+      "logistics": "חזרה למלון ב-16:15 להתלבש לערב התיאטרון.",
+      "stops": [
+        {
+          "id": "s5_1",
+          "time": "09:10–12:30",
+          "title": "מוזיאון הלובר (כניסה סגורה ב-09:30)",
+          "ticketId": "louvre",
+          "iron": true,
+          "tip": "היכנסו דרך קניון Carrousel du Louvre ב-99 Rue de Rivoli (מהיר משמעותית). מיקוד: מונה ליזה, ניקה, ונוס ממילו, גלריית אפולו ודירות נפוליאון השלישי.",
+          "venueFr": "Carrousel du Louvre (Entrée Musée)",
+          "addrFr": "99 Rue de Rivoli, 75001 Paris"
+        },
+        {
+          "id": "s5_2",
+          "time": "12:30–12:50",
+          "title": "הצצה רגלית בגני Palais-Royal ועמודי ביורן",
+          "tip": "ממש מעבר לכביש מיציאת הלובר – עצירה קצרה ויפה לתמונות.",
+          "venueFr": "Domaine National du Palais-Royal",
+          "addrFr": "8 Rue de Montpensier, 75001 Paris"
+        },
+        {
+          "id": "s5_3",
+          "time": "12:50–14:30",
+          "title": "מונית למארה וארוחת צהריים בישיבה ב-Place des Vosges",
+          "food": true,
+          "tip": "בימי ראשון מרכז המארה סגור לרכבים (Paris Respire) – יורדים ב-Saint-Paul ויושבים לאכול בכיכר (Carette / Ma Bourgogne) למנוחה לרגליים.",
+          "venueFr": "Place des Vosges (Dépose Métro Saint-Paul)",
+          "addrFr": "1 Rue de Fourcy, 75004 Paris"
+        },
+        {
+          "id": "s5_4",
+          "time": "14:30–16:00",
+          "title": "שיטוט ב-Place des Vosges ורחוב Rue des Francs-Bourgeois",
+          "tip": "מתקדמים מערבה בלבד לאורך הבוטיקים שפתוחים ביום ראשון עד ליציאה למונית ב-Rue de Rivoli.",
+          "venueFr": "Rue des Francs-Bourgeois",
+          "addrFr": "Rue de Rivoli / Rue Pavée, 75004 Paris"
+        },
+        {
+          "id": "s5_5",
+          "time": "16:00–17:45",
+          "title": "חזרה למלון Le Senat – מנוחה והתלבשות לערב",
+          "tip": "מנוחה של שעה וחצי לפני ארוחת הערב וההצגה.",
+          "venueFr": "Hôtel Le Senat",
+          "addrFr": "10 Rue de Vaugirard, 75006 Paris"
+        },
+        {
+          "id": "s5_6",
+          "time": "18:00–19:30",
+          "title": "ארוחת ערב מוקדמת צמוד לתיאטרון: Brasserie Zimmer",
+          "food": true,
+          "tip": "ממוקמת ממש בכיכר שאטלה דקה הליכה מהכניסה לאולם.",
+          "venueFr": "Brasserie Zimmer",
+          "addrFr": "1 Place du Châtelet, 75001 Paris"
+        },
+        {
+          "id": "s5_7",
+          "time": "20:00–23:00",
+          "title": "המחזמר ״עלובי החיים״ ב-Théâtre du Châtelet",
+          "ticketId": "les_mis",
+          "iron": true,
+          "tip": "אולם תזמורת (Orchestre), שורה B, מושבים 28 ו-30.",
+          "venueFr": "Théâtre du Châtelet",
+          "addrFr": "1 Place du Châtelet, 75001 Paris"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "shortDate": "ב׳ 14.12",
+      "city": "פריז",
+      "hotelId": "htl_paris",
+      "hotelName": "Hôtel Le Senat (סן ז׳רמן, פריז)",
+      "ironHours": "10:00 אופרה | 14:00 בידוק אייפל | 19:45 עלייה לספינה!",
+      "logistics": "התארגנות במלון ב-18:10 לפני היציאה לרציף השיט.",
+      "stops": [
+        {
+          "id": "s6_1",
+          "time": "10:00–11:10",
+          "title": "ביקור באופרה גרנייה (Palais Garnier)",
+          "ticketId": "opera_tkt",
+          "iron": true,
+          "tip": "צאו מהמלון סביב 09:30 בגלל תנועת בוקר.",
+          "venueFr": "Palais Garnier (Opéra National de Paris)",
+          "addrFr": "Place de l'Opéra, 75009 Paris"
+        },
+        {
+          "id": "s6_2",
+          "time": "11:15–12:40",
+          "title": "גלרי לאפייט (עץ וגג) + שופינג רשתות בהאוסמן",
+          "tip": "צפייה בעץ הכריסמס מתחת לכיפה ותצפית הגג החינמית, ואז חנות הדגל Uniqlo Opéra, Zara, Mango, H&M ו-Sephora.",
+          "venueFr": "Galeries Lafayette Haussmann",
+          "addrFr": "40 Boulevard Haussmann, 75009 Paris"
+        },
+        {
+          "id": "s6_3",
+          "time": "12:40–13:50",
+          "title": "מונית לרחוב Rue Cler וארוחת צהריים קלה",
+          "food": true,
+          "tip": "מדרחוב אוכל מקסים 10 דקות הליכה מהאייפל (למשל Café du Marché או Le Tribeca).",
+          "venueFr": "Rue Cler (Quartier Tour Eiffel)",
+          "addrFr": "29 Rue Cler, 75007 Paris"
+        },
+        {
+          "id": "s6_4",
+          "time": "14:00–16:45",
+          "title": "מגדל אייפל – עלייה במעלית עד הפסגה (14:30)",
+          "ticketId": "eiffel",
+          "iron": true,
+          "tip": "להגיע לבידוק הביטחוני למרגלות המגדל ב-14:00. התלבשו חם במיוחד לפסגה!",
+          "venueFr": "Tour Eiffel (Champ de Mars)",
+          "addrFr": "5 Avenue Anatole France, 75007 Paris"
+        },
+        {
+          "id": "s6_5",
+          "time": "16:45–17:20",
+          "title": "כיכר טרוקדרו ונצנוץ האייפל ב-17:00",
+          "tip": "נקודת התצפית המושלמת לתמונות זוגיות כשהמגדל מנצנץ בשעה 17:00 עגול.",
+          "venueFr": "Place du Trocadéro",
+          "addrFr": "Place du Trocadéro et du 11 Novembre, 75116 Paris"
+        },
+        {
+          "id": "s6_6",
+          "time": "17:20–19:15",
+          "title": "נסיעה דרך שער הניצחון והשאנז אליזה למלון והתארגנות",
+          "tip": "עוברים במונית סביב שער הניצחון ולאורך אורות השאנז אליזה ישירות למלון להתלבש לשיט.",
+          "venueFr": "Hôtel Le Senat (via Champs-Élysées)",
+          "addrFr": "10 Rue de Vaugirard, 75006 Paris"
+        },
+        {
+          "id": "s6_7",
+          "time": "19:45–23:00",
+          "title": "שיט ארוחת ערב רומנטי על הסיין",
+          "ticketId": "cruise_tkt",
+          "food": true,
+          "iron": true,
+          "tip": "שעת ברזל: העלייה לספינה (Boarding) ב-19:45! הספינה יוצאת ב-20:30. (Bateaux Parisiens: Port de la Bourdonnais | Ducasse: Port Debilly).",
+          "venueFr": "Bateaux Parisiens / Ducasse sur Seine",
+          "addrFr": "Port de la Bourdonnais, 75007 Paris"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "shortDate": "ג׳ 15.12",
+      "city": "פריז ⬅ ת״א",
+      "hotelId": "htl_paris",
+      "hotelName": "טיסה הביתה לתל אביב",
+      "ironHours": "12:00 צ׳ק-אאוט ומונית לשדה | 16:35 המראה",
+      "logistics": "החזרי מס (Détaxe) ובידוק אל על בטרמינל 2.",
+      "stops": [
+        {
+          "id": "s7_1",
+          "time": "09:00–10:15",
+          "title": "גני לוקסמבורג ומקרונים ב-Pierre Hermé",
+          "tip": "הגנים נמצאים ממש מעבר לרחוב מהמלון, ו-Pierre Hermé במרחק 5 דקות הליכה.",
+          "venueFr": "Jardin du Luxembourg & Pierre Hermé",
+          "addrFr": "72 Rue Bonaparte, 75006 Paris"
+        },
+        {
+          "id": "s7_2",
+          "time": "10:15–11:30",
+          "title": "השלמות שופינג אחרונות ב-Rue de Rennes",
+          "tip": "רחוב קניות מרכזי צמוד למלון: Zara, Mango, Uniqlo, Bershka, Pull&Bear, Sephora.",
+          "venueFr": "Rue de Rennes (Saint-Germain)",
+          "addrFr": "Rue de Rennes, 75006 Paris"
+        },
+        {
+          "id": "s7_3",
+          "time": "11:30–12:15",
+          "title": "צ׳ק-אאוט ממלון Le Senat ויציאה במונית לשדה CDG",
+          "iron": true,
+          "tip": "מומלץ לצאת כבר ב-12:00–12:15 כדי להשאיר מרווח נוח לתנועה, החזר מע״מ ובידוק אל על.",
+          "venueFr": "Aéroport Paris-Charles de Gaulle (Terminal 2)",
+          "addrFr": "95700 Roissy-en-France"
+        },
+        {
+          "id": "s7_4",
+          "time": "16:35–22:05",
+          "title": "טיסת אל על LY222 חזרה לתל אביב",
+          "ticketId": "flt_back",
+          "iron": true,
+          "tip": "נחיתה בנתב״ג ב-22:05. נסיעה טובה!",
+          "venueFr": "Aéroport CDG Terminal 2B",
+          "addrFr": "95700 Roissy-en-France"
+        }
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "id": "flt_out",
+      "title": "✈️ טיסת הלוך: אל על LY323",
+      "sub": "ד׳ 9.12 • TLV 09:00 ➔ CDG 13:00 (טרמינל 2B)",
+      "details": "2 נוסעים. הזינו למטה את קוד ההזמנה שלכם באייפון (נשמר מקומית בלבד)."
+    },
+    {
+      "id": "tgv_out",
+      "title": "🚄 רכבת TGV INOUI 9874 לשטרסבורג",
+      "sub": "ד׳ 9.12 • יציאה 14:58 מ-CDG 2 TGV ➔ הגעה 17:37",
+      "details": "קרון 16 • מושבים 600 ו-601."
+    },
+    {
+      "id": "htl_stras",
+      "title": "🏨 מלון בשטרסבורג: Le Bouclier D'or",
+      "sub": "9–12.12 (3 לילות) • 1 Rue du Bouclier, Strasbourg",
+      "details": "צ׳ק-אין 16:00–22:00 • צ׳ק-אאוט עד 11:00 • מלון וספא 4 כוכבים בלב La Petite France."
+    },
+    {
+      "id": "ouigo_paris",
+      "title": "🚄 רכבת OUIGO 7692 לפריז",
+      "sub": "שבת 12.12 • יציאה 12:50 ➔ Gare de l'Est 15:17",
+      "details": "קרון 11 • מושבים 193 ו-194 • חובה להגיע לרציף עד 12:20! (כולל מזוודה גדולה לכל נוסע)."
+    },
+    {
+      "id": "htl_paris",
+      "title": "🏨 מלון בפריז: Hôtel Le Senat",
+      "sub": "12–15.12 (3 לילות) • 10 Rue de Vaugirard, 75006 Paris",
+      "details": "צ׳ק-אין מ-14:00 • צ׳ק-אאוט עד 12:00 • רובע 6 סן ז׳רמן מול גני לוקסמבורג."
+    },
+    {
+      "id": "louvre",
+      "title": "🖼️ מוזיאון הלובר (Musée du Louvre)",
+      "sub": "יום א׳ 13.12 • כניסה בשעה 09:30 • 2 מבוגרים",
+      "details": "כניסה מומלצת ב-09:10 דרך קניון Carrousel du Louvre בכתובת 99 Rue de Rivoli."
+    },
+    {
+      "id": "les_mis",
+      "title": "🎭 הצגה: ״עלובי החיים״ (Les Misérables)",
+      "sub": "יום א׳ 13.12 • שעה 20:00 • Théâtre du Châtelet",
+      "details": "אולם תזמורת (Orchestre), שורה B, מושבים 28 ו-30."
+    },
+    {
+      "id": "opera_tkt",
+      "title": "🏛️ אופרה גרנייה (Palais Garnier)",
+      "sub": "יום ב׳ 14.12 • שעה 10:00 • 2 מבוגרים",
+      "details": "העלו לכאן את 2 כרטיסי הכניסה לאופרה."
+    },
+    {
+      "id": "eiffel",
+      "title": "🗼 מגדל אייפל – פסגה במעלית",
+      "sub": "יום ב׳ 14.12 • שעה 14:30 • 2 מבוגרים",
+      "details": "Sommet par ascenseurs • להגיע לבידוק למרגלות המגדל ב-14:00."
+    },
+    {
+      "id": "cruise_tkt",
+      "title": "🚢 שיט ארוחת ערב על הסיין",
+      "sub": "יום ב׳ 14.12 • עלייה לספינה ב-19:45 (הפלגה 20:30)",
+      "details": "העלו לכאן את 2 שוברי השיט מיד לאחר הסגירה."
+    },
+    {
+      "id": "flt_back",
+      "title": "✈️ טיסת חזור: אל על LY222",
+      "sub": "ג׳ 15.12 • CDG 16:35 ➔ TLV 22:05",
+      "details": "2 נוסעים. צ׳ק-אאוט ב-12:00 ויציאה מוקדמת לשדה."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "שיט ארוחת ערב על הסיין (יום ב׳ 14.12 בערב) – דחוף! לוודא תפריט ללא חזיר ופירות ים"
+    },
+    {
+      "id": "t2",
+      "text": "כרטיסים לאופרה גרנייה (יום ב׳ 14.12 בשעה 10:00)"
+    },
+    {
+      "id": "t3",
+      "text": "תיאום שעת כניסה/טיפולים לספא במלון Le Bouclier D'or בשטרסבורג (יום ו׳ 11.12 אחה״צ)"
+    },
+    {
+      "id": "t4",
+      "text": "הזמנת שולחנות למסעדות ערב (Brasserie Zimmer ל-13.12 ב-18:00, Allard ל-12.12, Les Haras ל-10.12)"
+    },
+    {
+      "id": "t5",
+      "text": "כרטיסי רכבת TER שטרסבורג–קולמר (יום ה׳ 10.12 – קונים באותו בוקר בתחנה)"
+    }
+  ]
+};
+
+    let state = loadState();
+    let expandedStops = {};
+    let expandAll = false;
+    let ticketImages = {};
+    let scannerState = { ticketId: null, slot: 0 };
+    let currentTaxiAddr = '';
+
+    function loadState() {
+      const base = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          base.activeDay = typeof parsed.activeDay === 'number' ? parsed.activeDay : 0;
+          base.activeTab = parsed.activeTab || 'schedule';
+          base.doneStops = parsed.doneStops || {};
+          base.stopNotes = parsed.stopNotes || {};
+          base.ticketRefs = parsed.ticketRefs || {};
+          base.checkedTasks = parsed.checkedTasks || {};
+        }
+      } catch (e) {}
+      return base;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeDay: state.activeDay,
+          activeTab: state.activeTab,
+          doneStops: state.doneStops,
+          stopNotes: state.stopNotes,
+          ticketRefs: state.ticketRefs,
+          checkedTasks: state.checkedTasks
+        }));
+      } catch (e) {}
+    }
+
+    function openDB() {
+      return new Promise(function(resolve, reject) {
+        if (!window.indexedDB) return reject('no-idb');
+        const req = indexedDB.open('FranceCoupleTicketsDB', 1);
+        req.onupgradeneeded = function(e) {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('images')) {
+            db.createObjectStore('images');
+          }
+        };
+        req.onsuccess = function() { resolve(req.result); };
+        req.onerror = function() { reject(req.error); };
+      });
+    }
+
+    async function loadAllImages() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction('images', 'readonly');
+        const store = tx.objectStore('images');
+        const keysReq = store.getAllKeys();
+        const valsReq = store.getAll();
+        await new Promise(function(res) { tx.oncomplete = res; });
+        const keys = keysReq.result || [];
+        const vals = valsReq.result || [];
+        ticketImages = {};
+        keys.forEach(function(k, i) { ticketImages[k] = vals[i]; });
+        render();
+      } catch (e) {}
+    }
+
+    async function saveImageToDB(key, dataUrl) {
+      ticketImages[key] = dataUrl;
+      render();
+      try {
+        const db = await openDB();
+        const tx = db.transaction('images', 'readwrite');
+        tx.objectStore('images').put(dataUrl, key);
+      } catch (e) {}
+    }
+
+    async function deleteImageFromDB(key) {
+      delete ticketImages[key];
+      render();
+      try {
+        const db = await openDB();
+        const tx = db.transaction('images', 'readwrite');
+        tx.objectStore('images').delete(key);
+      } catch (e) {}
+    }
+
+    function compressImage(file) {
+      return new Promise(function(resolve) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const maxW = 1200;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSingleUpload(ticketId, slot, input) {
+      if (!input.files || !input.files[0]) return;
+      const dataUrl = await compressImage(input.files[0]);
+      await saveImageToDB(ticketId + '_' + slot, dataUrl);
+      showToast('נשמר כרטיס ' + (slot === 0 ? '1 (בעל)' : '2 (אישה)'));
+    }
+
+    async function handlePairUpload(ticketId, input) {
+      if (!input.files || !input.files.length) return;
+      const files = Array.from(input.files).slice(0, 2);
+      for (let i = 0; i < files.length; i++) {
+        const dataUrl = await compressImage(files[i]);
+        await saveImageToDB(ticketId + '_' + i, dataUrl);
+      }
+      showToast(files.length === 2 ? '2 הכרטיסים נשמרו בהצלחה!' : 'כרטיס 1 נשמר בהצלחה');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function() { el.style.display = 'none'; }, 2400);
+    }
+
+    function mapsUrl(venue, addr) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(venue + ', ' + addr);
+    }
+
+    function wazeUrl(venue, addr) {
+      return 'https://waze.com/ul?q=' + encodeURIComponent(venue + ', ' + addr);
+    }
+
+    function findStopById(stopId) {
+      for (let i = 0; i < state.days.length; i++) {
+        const found = state.days[i].stops.find(function(s) { return s.id === stopId; });
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function selectDay(idx) {
+      state.activeDay = idx;
+      saveState();
+      render();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('.nav-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function toggleStopDone(stopId, e) {
+      if (e) e.stopPropagation();
+      state.doneStops[stopId] = !state.doneStops[stopId];
+      if (state.doneStops[stopId]) {
+        expandedStops[stopId] = false;
+      }
+      saveState();
+      render();
+    }
+
+    function toggleStopExpand(stopId) {
+      expandedStops[stopId] = !expandedStops[stopId];
+      render();
+    }
+
+    function toggleExpandAll() {
+      expandAll = !expandAll;
+      const day = state.days[state.activeDay];
+      day.stops.forEach(function(s) {
+        expandedStops[s.id] = expandAll && !state.doneStops[s.id];
+      });
+      render();
+    }
+
+    function updateStopNote(stopId, val) {
+      state.stopNotes[stopId] = val;
+      saveState();
+    }
+
+    function updateTicketRef(ticketId, val) {
+      state.ticketRefs[ticketId] = val;
+      saveState();
+    }
+
+    function toggleTask(taskId) {
+      state.checkedTasks[taskId] = !state.checkedTasks[taskId];
+      saveState();
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderDayStrip() {
+      const strip = document.getElementById('dayStrip');
+      strip.innerHTML = state.days.map(function(d, idx) {
+        return '<button class="day-pill ' + (idx === state.activeDay ? 'active' : '') + '" onclick="selectDay(' + idx + ')">' +
+          '<span class="d-date">' + escapeHtml(d.shortDate) + '</span>' +
+          '<span class="d-city">' + escapeHtml(d.city) + '</span>' +
+          '</button>';
+      }).join('');
+    }
+
+    function renderSchedule() {
+      const day = state.days[state.activeDay];
+      const nextStop = day.stops.find(function(s) { return !state.doneStops[s.id]; }) || day.stops[0];
+      const isNextDone = !!state.doneStops[nextStop.id];
+
+      let upNextActionBtn = '';
+      if (nextStop.ticketId) {
+        upNextActionBtn = '<button class="un-btn" onclick="openTicketSheet(\'' + nextStop.ticketId + '\')">🎫 שלוף כרטיס</button>';
+      } else if (nextStop.food) {
+        upNextActionBtn = '<button class="un-btn" onclick="openWaiterSheet()">🍽️ למלצר</button>';
+      } else {
+        upNextActionBtn = '<button class="un-btn" onclick="openTaxiByStopId(\'' + nextStop.id + '\')">🚕 מונית</button>';
+      }
+
+      const stopsHtml = day.stops.map(function(s) {
+        const done = !!state.doneStops[s.id];
+        const expanded = !!expandedStops[s.id];
+        const count = (ticketImages[s.ticketId + '_0'] ? 1 : 0) + (ticketImages[s.ticketId + '_1'] ? 1 : 0);
+
+        return '<div class="stop-card ' + (done ? 'done' : '') + ' ' + (expanded ? 'expanded' : '') + '">' +
+          '<div class="stop-row" onclick="toggleStopExpand(\'' + s.id + '\')">' +
+            '<div class="done-check" onclick="toggleStopDone(\'' + s.id + '\', event)">✓</div>' +
+            '<div class="stop-main">' +
+              '<div class="stop-meta">' +
+                '<span class="stop-time">' + escapeHtml(s.time) + '</span>' +
+                (s.iron ? '<span class="badge badge-iron">⏰ ברזל</span>' : '') +
+                (s.ticketId ? '<span class="badge badge-ticket">🎫 ' + count + '/2</span>' : '') +
+                (s.food ? '<span class="badge badge-food">🍽️ אוכל</span>' : '') +
+              '</div>' +
+              '<div class="stop-title">' + escapeHtml(s.title) + '</div>' +
+            '</div>' +
+            '<div class="row-quick-btns" onclick="event.stopPropagation()">' +
+              '<button class="icon-pill" title="מונית" onclick="openTaxiByStopId(\'' + s.id + '\')">🚕</button>' +
+              '<a class="icon-pill" title="מפה" href="' + mapsUrl(s.venueFr, s.addrFr) + '" target="_blank" rel="noopener">📍</a>' +
+              '<span class="chevron" onclick="toggleStopExpand(\'' + s.id + '\')">⌄</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="stop-details">' +
+            '<p class="stop-tip">' + escapeHtml(s.tip) + '</p>' +
+            '<div class="detail-actions">' +
+              (s.ticketId ? '<button class="act-btn ticket-trigger" onclick="openTicketSheet(\'' + s.ticketId + '\')">🎫 שלוף 2 כרטיסים ופרטי הזמנה</button>' : '') +
+              (s.food ? '<button class="act-btn waiter-trigger" onclick="openWaiterSheet()">🍽️ כרטיס בצרפתית למלצר (ללא חזיר ופירות ים)</button>' : '') +
+              '<button class="act-btn" onclick="openTaxiByStopId(\'' + s.id + '\')">🚕 כתובת לנהג / Uber</button>' +
+              '<a class="act-btn" href="' + mapsUrl(s.venueFr, s.addrFr) + '" target="_blank" rel="noopener">📍 Google Maps</a>' +
+            '</div>' +
+            '<input class="note-input" type="text" placeholder="הערה אישית לתחנה זו..." value="' + escapeHtml(state.stopNotes[s.id] || '') + '" oninput="updateStopNote(\'' + s.id + '\', this.value)" />' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="daily-brief">' +
+        '<div class="brief-line">' +
+          '<span class="brief-label">🏨 לינה:</span>' +
+          '<span class="brief-val">' + escapeHtml(day.hotelName) + '</span>' +
+          '<button class="mini-taxi-btn" onclick="openHotelTaxi()">🚕 לנהג</button>' +
+        '</div>' +
+        '<div class="brief-line">' +
+          '<span class="brief-label">⏰ ברזל:</span>' +
+          '<span class="brief-val urgent">' + escapeHtml(day.ironHours) + '</span>' +
+        '</div>' +
+        '<div class="brief-line">' +
+          '<span class="brief-label">💡 דגש:</span>' +
+          '<span class="brief-val">' + escapeHtml(day.logistics) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="up-next-card">' +
+        '<span class="up-next-tag">' + (isNextDone ? '✓ כל תחנות היום הושלמו' : 'התחנה הבאה שלך') + '</span>' +
+        '<div class="up-next-title">' + escapeHtml(nextStop.title) + '</div>' +
+        '<div class="up-next-time">🕒 ' + escapeHtml(nextStop.time) + ' • ' + escapeHtml(nextStop.venueFr) + '</div>' +
+        '<div class="up-next-actions">' +
+          '<a class="un-btn" href="' + mapsUrl(nextStop.venueFr, nextStop.addrFr) + '" target="_blank" rel="noopener">📍 ניווט</a>' +
+          upNextActionBtn +
+          '<button class="un-btn primary" onclick="toggleStopDone(\'' + nextStop.id + '\')">' + (isNextDone ? '↩ בטל סימון' : '✓ בוצע') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="timeline-controls">' +
+        '<h2>מהלך היום (' + day.stops.length + ' תחנות)</h2>' +
+        '<button class="toggle-all-btn" onclick="toggleExpandAll()">' + (expandAll ? 'כווץ הכל' : 'פתח הכל') + '</button>' +
+      '</div>' +
+      stopsHtml;
+    }
+
+    function renderTicketCardHtml(t) {
+      const img0 = ticketImages[t.id + '_0'];
+      const img1 = ticketImages[t.id + '_1'];
+      const count = (img0 ? 1 : 0) + (img1 ? 1 : 0);
+      const refVal = state.ticketRefs[t.id] || '';
+
+      return '<div class="ticket-card">' +
+        '<div class="ticket-head">' +
+          '<div>' +
+            '<div class="ticket-title">' + escapeHtml(t.title) + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + escapeHtml(t.sub) + '</div>' +
+          '</div>' +
+          '<span class="ticket-count ' + (count === 2 ? 'ready' : '') + '">' + count + '/2 כרטיסים</span>' +
+        '</div>' +
+        '<p class="ticket-info">' + escapeHtml(t.details) + '</p>' +
+        '<div class="ref-row">' +
+          '<input class="ref-input" type="text" placeholder="הזן קוד הזמנה / הערה (נשמר באייפון)..." value="' + escapeHtml(refVal) + '" oninput="updateTicketRef(\'' + t.id + '\', this.value)" />' +
+        '</div>' +
+        '<div class="pair-grid">' +
+          '<div class="slot-box ' + (img0 ? 'has-img' : '') + '">' +
+            '<span class="slot-label">👨 כרטיס 1 (בעל)</span>' +
+            (img0 ? '<img class="slot-thumb" src="' + img0 + '" onclick="openScanner(\'' + t.id + '\', 0)" />' : '') +
+            '<div style="display:flex;gap:4px;justify-content:center;">' +
+              '<label class="small-btn">' + (img0 ? 'החלף' : '+ העלה') +
+                '<input type="file" accept="image/*" hidden onchange="handleSingleUpload(\'' + t.id + '\', 0, this)" />' +
+              '</label>' +
+              (img0 ? '<button class="small-btn" onclick="deleteImageFromDB(\'' + t.id + '_0\')">🗑️</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="slot-box ' + (img1 ? 'has-img' : '') + '">' +
+            '<span class="slot-label">👩 כרטיס 2 (אישה)</span>' +
+            (img1 ? '<img class="slot-thumb" src="' + img1 + '" onclick="openScanner(\'' + t.id + '\', 1)" />' : '') +
+            '<div style="display:flex;gap:4px;justify-content:center;">' +
+              '<label class="small-btn">' + (img1 ? 'החלף' : '+ העלה') +
+                '<input type="file" accept="image/*" hidden onchange="handleSingleUpload(\'' + t.id + '\', 1, this)" />' +
+              '</label>' +
+              (img1 ? '<button class="small-btn" onclick="deleteImageFromDB(\'' + t.id + '_1\')">🗑️</button>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' +
+          '<label class="act-btn" style="cursor:pointer;">📸 העלה 2 יחד' +
+            '<input type="file" accept="image/*" multiple hidden onchange="handlePairUpload(\'' + t.id + '\', this)" />' +
+          '</label>' +
+          '<button class="scan-pair-btn" onclick="openScanner(\'' + t.id + '\', 0)">🔍 מסך סריקה</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderTicketsTab() {
+      return '<div class="info-card" style="background:var(--gold-bg);border-color:var(--gold);">' +
+        '<h3>🔒 פרטיות ואחסון זוגי</h3>' +
+        '<p>צילומי הכרטיסים וקודי ההזמנה נשמרים <strong>אך ורק בזיכרון האייפון שלכם</strong>. העלו 2 צילומי מסך לכל הזמנה, ולאחר מכן העבירו לאייפון השני דרך ״גיבוי / שיתוף״ למעלה.</p>' +
+      '</div>' +
+      state.tickets.map(renderTicketCardHtml).join('');
+    }
+
+    function renderAreasTab() {
+      return '<div class="info-card">' +
+        '<h3>🛡️ כללי ביטחון והתניידות בפריז</h3>' +
+        '<ul>' +
+          '<li><strong>מוקדי התמקדות:</strong> רבעים 1, 6, 7, 8, 9 (וסן ז׳רמן כבסיס).</li>' +
+          '<li><strong>אזורי הימנעות:</strong> כיכרות מזרח פריז (République, Bastille, Nation) – במיוחד בשבתות אחה״צ.</li>' +
+          '<li><strong>המארה ביום ראשון (13.12):</strong> מרכז הרובע סגור לרכבים (Paris Respire). יורדים ב-Saint-Paul, אוכלים ב-Place des Vosges והולכים מערבה בלבד ל-Rue de Rivoli.</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="info-card">' +
+        '<h3>📍 קישורי מפה מהירים לערים</h3>' +
+        '<div class="detail-actions">' +
+          '<a class="act-btn" href="' + mapsUrl('La Petite France', 'Strasbourg') + '" target="_blank" rel="noopener">🗺️ מפת שטרסבורג</a>' +
+          '<a class="act-btn" href="' + mapsUrl('Petite Venise', 'Colmar') + '" target="_blank" rel="noopener">🗺️ מפת קולמר</a>' +
+          '<a class="act-btn" href="' + mapsUrl('Hôtel Le Senat', '10 Rue de Vaugirard, Paris') + '" target="_blank" rel="noopener">🗺️ פריז – סן ז׳רמן</a>' +
+          '<a class="act-btn" href="' + mapsUrl('Tour Eiffel', 'Paris') + '" target="_blank" rel="noopener">🗺️ פריז – אזור אייפל</a>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderFoodTab() {
+      return '<div class="info-card" style="border-right:4px solid var(--burgundy);">' +
+        '<h3>🚫 ללא חזיר וללא פירות ים</h3>' +
+        '<p>באלזס מנות רבות (כולל פלאמקוכן ושוקרוט) מכילות בייקון/לרדון. לחצו למטה להצגת כרטיס ברור בצרפתית למלצר.</p>' +
+        '<button class="act-btn waiter-trigger" style="margin-top:8px;" onclick="openWaiterSheet()">🍽️ פתח כרטיס למלצר בצרפתית</button>' +
+      '</div>' +
+      '<div class="info-card">' +
+        '<h3>🍴 מסעדות מומלצות לפי ימים</h3>' +
+        '<ul>' +
+          '<li><strong>שטרסבורג (9.12):</strong> La Corde à Linge או Le Tire-Bouchon (לבקש ללא לרדון).</li>' +
+          '<li><strong>קולמר (10.12 צהריים):</strong> La Soï (פלאמקוכן גבינת עיזים ודבש) או Le Fer Rouge.</li>' +
+          '<li><strong>שטרסבורג (10.12 ערב):</strong> Brasserie Les Haras (דגים ובקר).</li>' +
+          '<li><strong>שטרסבורג (11.12):</strong> צהריים ב-Bistrot &amp; Chocolat • ערב חגיגי ב-1741 או Au Crocodile.</li>' +
+          '<li><strong>פריז שבת (12.12):</strong> Allard בסן ז׳רמן (להזמין מראש).</li>' +
+          '<li><strong>פריז ראשון (13.12):</strong> צהריים ב-Place des Vosges • ערב ב-Brasserie Zimmer ליד התיאטרון.</li>' +
+          '<li><strong>פריז שני (14.12):</strong> צהריים ב-Rue Cler • ערב בשיט על הסיין.</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="info-card">' +
+        '<h3>🛍️ רשתות אופנה נגישות (Zara, Uniqlo, Mango, H&amp;M, Sephora)</h3>' +
+        '<ul>' +
+          '<li><strong>שטרסבורג (ו׳ 11.12):</strong> Rue des Grandes Arcades וקניון Place des Halles (כולל Bershka ו-Pull&amp;Bear).</li>' +
+          '<li><strong>פריז האוסמן (ב׳ 14.12):</strong> חנות הדגל Uniqlo Opéra ורשתות בשדרות Haussmann.</li>' +
+          '<li><strong>פריז סן ז׳רמן (ג׳ 15.12):</strong> רחוב Rue de Rennes (צמוד למלון Le Senat).</li>' +
+        '</ul>' +
+      '</div>';
+    }
+
+    function renderTasksTab() {
+      return '<div class="info-card">' +
+        '<h3>✅ משימות פתוחות לסגירה</h3>' +
+        '<p>סמנו כל פריט שנסגר כדי לעקוב אחרי ההכנות:</p>' +
+      '</div>' +
+      state.tasks.map(function(task) {
+        const checked = !!state.checkedTasks[task.id];
+        return '<div class="task-item ' + (checked ? 'checked' : '') + '" onclick="toggleTask(\'' + task.id + '\')">' +
+          '<div class="done-check" style="' + (checked ? 'background:var(--emerald);border-color:var(--emerald);color:#fff;' : '') + '">✓</div>' +
+          '<div class="task-text" style="font-size:13px;font-weight:600;">' + escapeHtml(task.text) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function render() {
+      renderDayStrip();
+      const view = document.getElementById('mainView');
+      if (state.activeTab === 'schedule') view.innerHTML = renderSchedule();
+      else if (state.activeTab === 'tickets') view.innerHTML = renderTicketsTab();
+      else if (state.activeTab === 'areas') view.innerHTML = renderAreasTab();
+      else if (state.activeTab === 'food') view.innerHTML = renderFoodTab();
+      else if (state.activeTab === 'tasks') view.innerHTML = renderTasksTab();
+    }
+
+    function openSheet(html) {
+      document.getElementById('sheetBody').innerHTML = '<div class="sheet-handle"></div>' + html + '<button class="close-sheet-btn" onclick="closeSheet()">סגור ✕</button>';
+      document.getElementById('sheetBackdrop').classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('sheetBackdrop').classList.remove('open');
+    }
+
+    function closeSheetOnBackdrop(e) {
+      if (e.target.id === 'sheetBackdrop') closeSheet();
+    }
+
+    function copyCurrentTaxiAddr() {
+      const txt = currentTaxiAddr;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          showToast('הכתובת הועתקה ל-Uber / Bolt!');
+        }).catch(function() {
+          fallbackCopy(txt);
+        });
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+
+    function fallbackCopy(txt) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('הכתובת הועתקה ל-Uber / Bolt!');
+      } catch (e) {
+        showToast('ניתן להעתיק מהתיבה למעלה');
+      }
+    }
+
+    function openTaxiSheet(venue, addr) {
+      currentTaxiAddr = venue + ', ' + addr;
+      openSheet(
+        '<div class="sheet-title">🚕 הצג לנהג המונית / Uber</div>' +
+        '<div class="french-box">' +
+          '<div class="fr-lead">Bonjour, pouvez-vous nous conduire à cette adresse s\'il vous plaît ?</div>' +
+          '<div class="fr-main">' + escapeHtml(venue) + '</div>' +
+          '<div style="font-size:16px;font-weight:700;color:#334155;margin-top:6px;">' + escapeHtml(addr) + '</div>' +
+        '</div>' +
+        '<div class="detail-actions">' +
+          '<button class="act-btn ticket-trigger" onclick="copyCurrentTaxiAddr()">📋 העתק כתובת ל-Uber / Bolt</button>' +
+          '<a class="act-btn" href="' + mapsUrl(venue, addr) + '" target="_blank" rel="noopener">📍 Google Maps</a>' +
+          '<a class="act-btn" href="' + wazeUrl(venue, addr) + '" target="_blank" rel="noopener">🚗 Waze</a>' +
+        '</div>'
+      );
+    }
+
+    function openTaxiByStopId(stopId) {
+      const s = findStopById(stopId);
+      if (!s) return;
+      openTaxiSheet(s.venueFr, s.addrFr);
+    }
+
+    function openHotelTaxi(forceHotel) {
+      const isStras = forceHotel ? (forceHotel === 'stras') : (state.activeDay <= 2);
+      const venue = isStras ? "Hôtel & Spa Le Bouclier D'or" : "Hôtel Le Senat";
+      const addr = isStras ? "1 Rue du Bouclier, 67000 Strasbourg" : "10 Rue de Vaugirard, 75006 Paris";
+      currentTaxiAddr = venue + ', ' + addr;
+      openSheet(
+        '<div class="sheet-title">🚕 מונית למלון</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">' +
+          '<button class="act-btn" style="' + (isStras ? 'background:var(--navy);color:#fff;' : '') + '" onclick="openHotelTaxi(\'stras\')">שטרסבורג</button>' +
+          '<button class="act-btn" style="' + (!isStras ? 'background:var(--navy);color:#fff;' : '') + '" onclick="openHotelTaxi(\'paris\')">פריז (סן ז׳רמן)</button>' +
+        '</div>' +
+        '<div class="french-box">' +
+          '<div class="fr-lead">Bonjour, pouvez-vous nous conduire à notre hôtel s\'il vous plaît ?</div>' +
+          '<div class="fr-main">' + escapeHtml(venue) + '</div>' +
+          '<div style="font-size:16px;font-weight:700;color:#334155;margin-top:6px;">' + escapeHtml(addr) + '</div>' +
+        '</div>' +
+        '<div class="detail-actions">' +
+          '<button class="act-btn ticket-trigger" onclick="copyCurrentTaxiAddr()">📋 העתק כתובת ל-Uber / Bolt</button>' +
+          '<a class="act-btn" href="' + mapsUrl(venue, addr) + '" target="_blank" rel="noopener">📍 Google Maps</a>' +
+          '<a class="act-btn" href="' + wazeUrl(venue, addr) + '" target="_blank" rel="noopener">🚗 Waze</a>' +
+        '</div>'
+      );
+    }
+
+    function openWaiterSheet() {
+      openSheet(
+        '<div class="sheet-title">🍽️ כרטיס בצרפתית למלצר</div>' +
+        '<div class="french-box" style="border-color:var(--burgundy);">' +
+          '<div class="fr-lead">Bonjour, nous avons des restrictions alimentaires importantes :</div>' +
+          '<div class="fr-main" style="color:var(--burgundy);font-size:18px;margin-bottom:8px;">🚫 Nous ne mangeons PAS DE PORC (ni jambon, lardons, bacon, charcuterie, graisse de porc).</div>' +
+          '<div class="fr-main" style="color:var(--burgundy);font-size:18px;margin-bottom:10px;">🚫 Nous ne mangeons PAS DE FRUITS DE MER (ni crevettes, crustacés, moules, huîtres).</div>' +
+          '<div style="font-size:15px;font-weight:700;color:var(--emerald);">✅ Nous mangeons : bœuf, poulet, canard, poisson, œufs et fromage. Merci beaucoup !</div>' +
+        '</div>' +
+        '<p style="font-size:12px;color:var(--muted);">הציגו מסך זה למלצר בעת ההזמנה כדי לוודא שאין בייקון/לרדון או ציר פירות ים במנה.</p>'
+      );
+    }
+
+    function openTicketSheet(ticketId) {
+      const t = state.tickets.find(function(x) { return x.id === ticketId; });
+      if (!t) return;
+      openSheet(renderTicketCardHtml(t));
+    }
+
+    function openNearestTicket() {
+      const day = state.days[state.activeDay];
+      const withTicket = day.stops.find(function(s) { return s.ticketId && !state.doneStops[s.id]; }) ||
+                         day.stops.find(function(s) { return s.ticketId; });
+      if (withTicket) {
+        openTicketSheet(withTicket.ticketId);
+      } else {
+        switchTab('tickets');
+      }
+    }
+
+    function openScanner(ticketId, slot) {
+      const t = state.tickets.find(function(x) { return x.id === ticketId; });
+      if (!t) return;
+      scannerState = { ticketId: ticketId, slot: slot };
+      document.getElementById('scannerTitle').textContent = t.title;
+      document.getElementById('scannerSub').textContent = state.ticketRefs[ticketId] || '';
+      document.getElementById('scannerOverlay').classList.add('open');
+      renderScannerStage();
+    }
+
+    function selectScannerSlot(slot) {
+      scannerState.slot = slot;
+      renderScannerStage();
+    }
+
+    function renderScannerStage() {
+      document.getElementById('scTab0').classList.toggle('active', scannerState.slot === 0);
+      document.getElementById('scTab1').classList.toggle('active', scannerState.slot === 1);
+      const img = ticketImages[scannerState.ticketId + '_' + scannerState.slot];
+      const stage = document.getElementById('scannerStage');
+      if (img) {
+        stage.innerHTML = '<img src="' + img + '" alt="כרטיס" />';
+      } else {
+        stage.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px;">טרם הועלה צילום לכרטיס ' + (scannerState.slot === 0 ? '1 (בעל)' : '2 (אישה)') + '</div>';
+      }
+    }
+
+    function closeScanner() {
+      document.getElementById('scannerOverlay').classList.remove('open');
+    }
+
+    function openSyncSheet() {
+      openSheet(
+        '<div class="sheet-title">📲 גיבוי וסנכרון בין שני האייפונים</div>' +
+        '<p style="font-size:13px;color:#334155;margin-bottom:12px;">לאחר שתעלה את צילומי הכרטיסים וקודי ההזמנה באייפון שלך, ייצא קובץ גיבוי ושלח אותו בווטסאפ לאייפון השני לטעינה בלחיצה.</p>' +
+        '<div class="detail-actions">' +
+          '<button class="act-btn ticket-trigger" onclick="exportFullBackup()">📤 ייצא ושלח גיבוי (כולל תמונות כרטיסים)</button>' +
+          '<label class="act-btn" style="grid-column:span 2;cursor:pointer;">📥 טען קובץ גיבוי מהאייפון השני' +
+            '<input type="file" accept=".json,application/json" hidden onchange="importFullBackup(this)" />' +
+          '</label>' +
+        '</div>'
+      );
+    }
+
+    async function exportFullBackup() {
+      const payload = {
+        version: 6,
+        state: {
+          doneStops: state.doneStops,
+          stopNotes: state.stopNotes,
+          ticketRefs: state.ticketRefs,
+          checkedTasks: state.checkedTasks
+        },
+        ticketImages: ticketImages
+      };
+      const jsonStr = JSON.stringify(payload);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const file = new File([blob], 'france-trip-2026-backup.json', { type: 'application/json' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'גיבוי טיול צרפת 2026' });
+          return;
+        } catch (e) {}
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'france-trip-2026-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('קובץ הגיבוי הורד בהצלחה');
+    }
+
+    async function importFullBackup(input) {
+      if (!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.state) {
+            state.doneStops = data.state.doneStops || {};
+            state.stopNotes = data.state.stopNotes || {};
+            state.ticketRefs = data.state.ticketRefs || {};
+            state.checkedTasks = data.state.checkedTasks || {};
+            saveState();
+          }
+          if (data.ticketImages) {
+            const entries = Object.entries(data.ticketImages);
+            for (let i = 0; i < entries.length; i++) {
+              await saveImageToDB(entries[i][0], entries[i][1]);
+            }
+          }
+          closeSheet();
+          render();
+          showToast('הנתונים והכרטיסים נטענו בהצלחה!');
+        } catch (err) {
+          showToast('קובץ הגיבוי אינו תקין');
+        }
+      };
+      reader.readAsText(input.files[0]);
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const shell = document.getElementById('appShell');
+    shell.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    shell.addEventListener('touchend', function(e) {
+      if (state.activeTab !== 'schedule') return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dy) < 35) {
+        if (dx > 0 && state.activeDay < state.days.length - 1) {
+          selectDay(state.activeDay + 1);
+        } else if (dx < 0 && state.activeDay > 0) {
+          selectDay(state.activeDay - 1);
+        }
+      }
+    }, { passive: true });
+
+    render();
+    loadAllImages();
+  </script>
+</body>
+</html>
